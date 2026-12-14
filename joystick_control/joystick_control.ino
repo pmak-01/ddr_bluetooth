@@ -1,3 +1,5 @@
+#define CUSTOM_SETTINGS
+#define INCLUDE_GAMEPAD_MODULE
 #include <DabbleESP32.h>
 
 float x, y;
@@ -9,13 +11,14 @@ void setup() {
 }
 
 void loop() {
+  
   // put your main code here, to run repeatedly:
   Dabble.processInput();
   x = GamePad.getXaxisData();
   Serial.print("x axis: ");
   Serial.println(x);
 
-  y = GamePad.getXaxisData();
+  y = GamePad.getYaxisData();
   Serial.print("y axis: ");
   Serial.println(y);
 
