@@ -5,23 +5,22 @@
 float x, y;
 
 void setup() {
-  // put your setup code here, to run once:
   Serial.begin(115200);
   Dabble.begin("Joystick");
+
+  Serial1.begin(115200, SERIAL_8N1, RX, TX);
 }
 
 void loop() {
-  
-  // put your main code here, to run repeatedly:
   Dabble.processInput();
   x = GamePad.getXaxisData();
-  Serial.print("x axis: ");
-  Serial.println(x);
-
   y = GamePad.getYaxisData();
-  Serial.print("y axis: ");
+  
+  Serial.print(x);
+  Serial.print(", ");
   Serial.println(y);
 
-  Serial.println();
-  delay(250);
+  Serial1.print(x);
+  Serial1.print(", ");
+  Serial1.println(y);
 }
