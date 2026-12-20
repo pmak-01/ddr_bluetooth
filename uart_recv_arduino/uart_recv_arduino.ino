@@ -2,6 +2,7 @@
 SoftwareSerial espSerial(A0, A1);
 
 int8_t x, y, temp_x, temp_y;
+// x and y have a range of below values:
 int8_t x_min = -70, x_max = 60, y_min = -60, y_max = 70;
 float max_step = 0.1;
 
