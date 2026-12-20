@@ -1,7 +1,7 @@
 int8_t temp_x, temp_y;
 // x and y have a range of below values:
 int8_t x_min = -70, x_max = 60, y_min = -60, y_max = 70;
-float max_step = 0.1;
+float max_step = 0.15;
 
 bool read_packet(int8_t &x, int8_t &y) {
   static uint8_t buff[4];
@@ -51,4 +51,10 @@ float filter(int8_t curr_val, float curr, bool is_x) {
   float normalized;
   normalized = is_x? normalize(curr_val, x_min, x_max) : normalize(curr_val, y_min, y_max);
   return slew_limiter(curr, normalized);
+}
+
+void print_joystick() {
+  Serial.print(x);
+  Serial.print(" ");
+  Serial.println(y);
 }
