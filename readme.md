@@ -96,38 +96,46 @@ $v_R = v+\omega$
 From the formulae, it is apparent that $v_L, v_R$ have a range `[-2, 2]` which is beyond the desired normalized range. They cannot simply be clipped with the `constrain` function because the ratio between them defines the path curvature and must be maintained. So, when one (or both) of them exceeds 1 in magnitude, both are divided by the variable with this larger magnitude, to bring it back to the required range.
 
 ### 2.4 Actuation
-The `AFMotor_R4` library was used for motor control, since it was compatible with my motor shield. It presents two convenient functions for DC Motors: `run(uint8_t cmd)` and `setSpeed(uint8_t speed)`.
 
-For each of the motors, `bool is_forward` denotes direction and `int motor_speed` its speed. The sign of $v_i$ denotes the direction `cmd` and its magnitude maps to the `speed`.
-- Note on motors' dead-zone: Ideally, a DC motor can accept `speed` in the range `[0, 255]`. However, in reality, the current at lower speeds (<90-120) is below the threshold current required for it to start rotation. Hence, `speed` is between $\text{motor\_speed}_{min}=120$, $\text{motor\_speed}_{max}=255$.
+The `AFMotor_R4` library was used for motor control, since it was compatible with my motor shield. It presents two convenient functions for DC motors: `run(uint8_t cmd)` and `setSpeed(uint8_t speed)`.
+
+For each motor, `bool is_forward` denotes direction and `int motor_speed` denotes speed. The sign of $v_i$ determines the direction command, and its magnitude maps to the speed.
+
+- **Motor dead zone:** Ideally, a DC motor accepts speeds in the range $[0, 255]$. In practice, at lower speeds (approximately 90–120), the current may be below the threshold required to start rotation. Therefore, the nonzero speed range is from $\text{motor\_speed}_{\min}=120$ to $\text{motor\_speed}_{\max}=255$.
 
 $$
-\text{is\_forward} = \begin{cases}
+\text{is\_forward} =
+\begin{cases}
 \text{true} & \text{if } v_i \geq 0, \\
-\text{false} & \text{otherwise.}
+\text{false} & \text{otherwise}.
 \end{cases}
 $$
 
 $$
-\text{motor\_speed} = \begin{cases}
+\text{motor\_speed} =
+\begin{cases}
 0 & \text{if } |v_i| < 0.1, \\
-\text{motor\_speed}_{min} + |v_i|\cdot(\text{headroom}) & \text{otherwise.}
+\text{motor\_speed}_{\min} + |v_i| \cdot \text{headroom} & \text{otherwise}.
 \end{cases}
 $$
-where $\text{headroom}=\text{motor\_speed}_{max}-\text{motor\_speed}_{min}$
 
-These were then mapped to commands for the motor driver functions.
+where
+$\text{headroom} = \text{motor\_speed}_{\max} - \text{motor\_speed}_{\min}$.
 
-For `run`
+These values are then mapped to commands for the motor driver functions.
+
+For `run`:
+
 $$
-\text{cmd} = \begin{cases}
+\text{cmd} =
+\begin{cases}
 \text{RELEASE} & \text{if } \text{motor\_speed} = 0, \\
-\text{FORWARD} & \text{if } \text{motor\_speed} \neq 0 & \text{and} & \text{is\_forward}=\text{true}, \\
-\text{BACKWARD} & \text{if } \text{motor\_speed} \neq 0 & \text{and} & \text{is\_forward}=\text{false}
+\text{FORWARD} & \text{if } \text{motor\_speed} \neq 0 \text{ and } \text{is\_forward} = \text{true}, \\
+\text{BACKWARD} & \text{if } \text{motor\_speed} \neq 0 \text{ and } \text{is\_forward} = \text{false}.
 \end{cases}
 $$
 
-`setSpeed` is called with $\text{motor\_speed}$ as an argument only if $\text{motor\_speed} \neq 0$
+`setSpeed` is called with $\text{motor\_speed}$ as an argument only if $\text{motor\_speed} \neq 0$.
 
 This ensures that no power is supplied to the motor when it is meant to be off.
 
