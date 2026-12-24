@@ -4,7 +4,7 @@
 
 A Bluetooth-enabled ESP32-C3 relays a phone joystick over UART to an Arduino Uno, which handles filtering, inverse kinematics and motor control for a differential drive robot.
 
-[Demo video](gallery/demo.mp4)
+[Demo video](https://github.com/user-attachments/assets/f208aa00-8eb3-4e09-94bd-5f969e7124bc)
 
 ## Key features
 |Computation|Communication|Control|Power|Safety|
