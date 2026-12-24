@@ -99,12 +99,12 @@ From the formulae, it is apparent that $v_L, v_R$ have a range `[-2, 2]` which i
 
 The `AFMotor_R4` library was used for motor control, since it was compatible with my motor shield. It presents two convenient functions for DC motors: `run(uint8_t cmd)` and `setSpeed(uint8_t speed)`.
 
-For each motor, `bool is_forward` denotes direction and `int motor_speed` denotes speed. The sign of $v_i$ determines the direction command, and its magnitude maps to the speed.
+For each motor, `bool isForward` denotes direction and `int motorSpeed` denotes speed. The sign of $v_i$ determines the direction command, and its magnitude maps to the speed.
 
-- **Motor dead zone:** Ideally, a DC motor accepts speeds in the range $[0, 255]$. In practice, at lower speeds (approximately 90–120), the current may be below the threshold required to start rotation. Therefore, the nonzero speed range is from $\text{motor\_speed}_{\min}=120$ to $\text{motor\_speed}_{\max}=255$.
+- **Motor dead zone:** Ideally, a DC motor accepts speeds in the range $[0, 255]$. In practice, at lower speeds (approximately 90–120), the current may be below the threshold required to start rotation. Therefore, the nonzero speed range is `[120, 255]`.
 
 $$
-\text{is\_forward} =
+\text{isForward} =
 \begin{cases}
 \text{true} & \text{if } v_i \geq 0, \\
 \text{false} & \text{otherwise}.
@@ -112,15 +112,15 @@ $$
 $$
 
 $$
-\text{motor\_speed} =
+\text{motorSpeed} =
 \begin{cases}
 0 & \text{if } |v_i| < 0.1, \\
-\text{motor\_speed}_{\min} + |v_i| \cdot \text{headroom} & \text{otherwise}.
+\text{motorSpeed}_{\min} + |v_i| \cdot \text{headroom} & \text{otherwise}.
 \end{cases}
 $$
 
 where
-$\text{headroom} = \text{motor\_speed}_{\max} - \text{motor\_speed}_{\min}$.
+headroom = max. motorSpeed - min. motorSpeed
 
 These values are then mapped to commands for the motor driver functions.
 
@@ -129,13 +129,13 @@ For `run`:
 $$
 \text{cmd} =
 \begin{cases}
-\text{RELEASE} & \text{if } \text{motor\_speed} = 0, \\
-\text{FORWARD} & \text{if } \text{motor\_speed} \neq 0 \text{ and } \text{is\_forward} = \text{true}, \\
-\text{BACKWARD} & \text{if } \text{motor\_speed} \neq 0 \text{ and } \text{is\_forward} = \text{false}.
+\text{RELEASE} & \text{if } \text{motorSpeed} = 0, \\
+\text{FORWARD} & \text{if } \text{motorSpeed} \neq 0 \text{ and } \text{isForward} = \text{true}, \\
+\text{BACKWARD} & \text{if } \text{motorSpeed} \neq 0 \text{ and } \text{isForward} = \text{false}.
 \end{cases}
 $$
 
-`setSpeed` is called with $\text{motor\_speed}$ as an argument only if $\text{motor\_speed} \neq 0$.
+`setSpeed` is called with $\text{motorSpeed}$ as an argument only if $\text{motorSpeed} \neq 0$.
 
 This ensures that no power is supplied to the motor when it is meant to be off.
 
